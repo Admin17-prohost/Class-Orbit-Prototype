@@ -1,0 +1,52 @@
+<section id="staff" class="section">
+  <div class="card">
+    <div class="section-title">
+      <h3>Staff Management</h3>
+    </div>
+
+    <!-- STAFF FORM -->
+    <div class="form-grid">
+      <div>
+        <label>Staff Name</label>
+        <input id="staffName" placeholder="Ex: Ravi Sir" />
+      </div>
+
+      <div>
+        <label>Email</label>
+        <input id="staffEmail" placeholder="ravi@classorbit.com" />
+      </div>
+
+      <div>
+        <label>Department</label>
+        <select id="staffDept">
+          <option>Computer Science</option>
+          <option>Mathematics</option>
+          <option>English</option>
+          <option>Commerce</option>
+        </select>
+      </div>
+
+      <div style="display: flex; align-items: end">
+        <button class="btn btn-primary" onclick="addStaff()">Add Staff</button>
+      </div>
+    </div>
+
+    <!-- STAFF TABLE -->
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Department</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody id="staffTable">
+          <!-- Dynamic staff rows -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,68 @@
+<section id="timetableList" class="section">
+  <div class="card">
+    <div class="section-title">
+      <div>
+        <h3>Timetables List</h3>
+        <p class="muted-count" id="timetableListCount">0 records found</p>
+      </div>
+
+      <button class="btn btn-soft" onclick="clearTimetableFilters()">
+        Clear Filters
+      </button>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+      <div>
+        <label>Search</label>
+        <input
+          id="timetableSearchInput"
+          placeholder="Search class, subject, staff, room..."
+          oninput="renderTimetableList()"
+        />
+      </div>
+
+      <div>
+        <label>Class</label>
+        <select id="timetableClassFilter" onchange="renderTimetableList()">
+          <option value="">All Classes</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Day</label>
+        <select id="timetableDayFilter" onchange="renderTimetableList()">
+          <option value="">All Days</option>
+          <option>Monday</option>
+          <option>Tuesday</option>
+          <option>Wednesday</option>
+          <option>Thursday</option>
+          <option>Friday</option>
+          <option>Saturday</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Subject Type</label>
+        <select id="timetableTypeFilter" onchange="renderTimetableList()">
+          <option value="">All Types</option>
+          <option>Theory</option>
+          <option>Practical</option>
+          <option>Skill</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Staff</label>
+        <select id="timetableStaffFilter" onchange="renderTimetableList()">
+          <option value="">All Staff</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- CLASS CARD LIST -->
+    <div id="timetableClassList" class="class-list-grid">
+      <!-- Dynamic class timetable cards -->
+    </div>
+  </div>
+</section>

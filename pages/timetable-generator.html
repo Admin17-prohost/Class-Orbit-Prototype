@@ -1,0 +1,79 @@
+<section id="timetable" class="section">
+  <!-- GENERATOR PANEL -->
+  <div id="generatorPanel" class="card" style="margin-bottom: 24px">
+    <div class="section-title">
+      <h3>Auto Timetable Generator</h3>
+
+      <button class="btn btn-soft" onclick="loadDemoData()">
+        Load Demo Data
+      </button>
+    </div>
+
+    <!-- GENERATOR FORM -->
+    <div class="form-grid">
+      <div>
+        <label>Generate For Class</label>
+        <select id="generateClass">
+          <option>I BSc CS</option>
+          <option>II BSc CS</option>
+          <option>III BSc CS</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Working Days</label>
+        <select id="workingDays">
+          <option value="5">5 Days</option>
+          <option value="6">6 Days</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Periods Per Day</label>
+        <select id="periodsPerDay">
+          <option value="5">5 Periods</option>
+          <option value="6">6 Periods</option>
+          <option value="7">7 Periods</option>
+        </select>
+      </div>
+
+      <div style="display: flex; align-items: end">
+        <button class="btn btn-primary" onclick="generateTimetable()">
+          Generate Timetable
+        </button>
+      </div>
+    </div>
+
+    <!-- ALERT -->
+    <div id="generatorAlert" class="alert"></div>
+
+    <p class="mini-note">
+      Current logic: Practical = 2 continuous periods. Theory/Skill = single
+      period. Staff and room conflict checks are active in prototype mode.
+    </p>
+  </div>
+
+  <!-- TIMETABLE GRID -->
+  <div class="card compact-timetable-card">
+    <div class="section-title">
+      <h3 id="timetableGridTitle">Generated Weekly Timetable</h3>
+
+      <div style="display: flex; gap: 10px; flex-wrap: wrap">
+        <button class="btn btn-soft" onclick="exportFilledTimetablePDF()">
+          Download PDF
+        </button>
+
+        <button class="btn btn-danger" onclick="clearTimetable()">
+          Clear Timetable
+        </button>
+      </div>
+    </div>
+
+    <!-- TIMETABLE TABLE -->
+    <div class="timetable-wrap">
+      <table class="timetable" id="timetableGrid">
+        <!-- Dynamic timetable grid -->
+      </table>
+    </div>
+  </div>
+</section>

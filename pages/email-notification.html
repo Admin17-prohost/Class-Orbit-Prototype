@@ -1,0 +1,72 @@
+<section id="emailNotification" class="section">
+  <div class="card">
+    <div class="section-title">
+      <div>
+        <h3>Email Notification Module</h3>
+        <p class="mini-note">
+          Send timetable updates, conflict alerts, holiday circulars, and
+          announcements.
+        </p>
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div>
+        <label>Recipient Role</label>
+        <select id="emailRole">
+          <option>All</option>
+          <option>Admin</option>
+          <option>HOD</option>
+          <option>Staff</option>
+          <option>Official</option>
+          <option>Student</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Email Subject</label>
+        <input id="emailSubject" placeholder="Ex: Timetable Updated" />
+      </div>
+
+      <div style="grid-column: span 2">
+        <label>Email Message</label>
+        <textarea
+          id="emailMessage"
+          rows="4"
+          placeholder="Enter notification message..."
+        ></textarea>
+      </div>
+
+      <div style="display: flex; align-items: end">
+        <button
+          id="emailSubmitBtn"
+          class="btn btn-primary"
+          onclick="sendEmailNotification()"
+        >
+          Send Notification
+        </button>
+      </div>
+    </div>
+
+    <div id="emailAlert" class="alert"></div>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Recipient</th>
+            <th>Subject</th>
+            <th>Message</th>
+            <th>Sent Date</th>
+            <th>Updated Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody id="emailTable">
+          <!-- Notification history -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

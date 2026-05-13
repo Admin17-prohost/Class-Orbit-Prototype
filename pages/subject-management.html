@@ -1,0 +1,83 @@
+<section id="subjects" class="section">
+  <div class="card">
+    <div class="section-title">
+      <h3>Subject Allocation</h3>
+    </div>
+
+    <!-- SUBJECT FORM -->
+    <div class="form-grid">
+      <div>
+        <label>Class</label>
+        <select id="className">
+          <option>I BSc CS</option>
+          <option>II BSc CS</option>
+          <option>III BSc CS</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Subject</label>
+        <input id="subjectName" placeholder="Ex: DBMS" />
+      </div>
+
+      <div>
+        <label>Type</label>
+        <select id="subjectType">
+          <option>Theory</option>
+          <option>Practical</option>
+          <option>Skill</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Weekly Hours</label>
+        <input
+          id="weeklyHours"
+          type="number"
+          min="1"
+          max="10"
+          placeholder="4"
+        />
+      </div>
+
+      <div>
+        <label>Staff</label>
+        <select id="subjectStaff">
+          <!-- Dynamic staff list -->
+        </select>
+      </div>
+
+      <div>
+        <label>Room / Lab</label>
+        <input id="roomName" placeholder="Room 101 / Lab 1" />
+      </div>
+
+      <div style="display: flex; align-items: end">
+        <button class="btn btn-primary" onclick="addSubject()">
+          Add Allocation
+        </button>
+      </div>
+    </div>
+
+    <!-- SUBJECT TABLE -->
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Subject</th>
+            <th>Type</th>
+            <th>Hours</th>
+            <th>Staff</th>
+            <th>Room</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody id="subjectTable">
+          <!-- Dynamic subject rows -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

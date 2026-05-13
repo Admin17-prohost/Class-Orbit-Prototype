@@ -1,0 +1,82 @@
+<section id="documents" class="section">
+  <div class="card">
+    <div class="section-title">
+      <div>
+        <h3 id="documentModuleTitle">Document Module</h3>
+        <p class="mini-note">
+          Admin / HOD can upload documents. Staff, Official and Student can view
+          documents only.
+        </p>
+      </div>
+    </div>
+
+    <!-- UPLOAD FORM: Admin / HOD only -->
+    <div id="documentUploadForm" class="form-grid">
+      <div>
+        <label>Document Title</label>
+        <input id="docTitle" placeholder="Ex: Academic Calendar 2026" />
+      </div>
+
+      <div>
+        <label>Document Type</label>
+        <select id="docType">
+          <option>Academic Calendar</option>
+          <option>Timetable PDF</option>
+          <option>Circular</option>
+          <option>Department File</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Access Role</label>
+        <select id="docAccess">
+          <option>All</option>
+          <option>Admin Only</option>
+          <option>HOD</option>
+          <option>Staff</option>
+          <option>Official</option>
+          <option>Student</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Upload File</label>
+        <input
+          id="docFile"
+          type="file"
+          accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg"
+        />
+      </div>
+
+      <div style="display: flex; align-items: end">
+        <button class="btn btn-primary" onclick="uploadDocument()">
+          Upload Document
+        </button>
+      </div>
+    </div>
+
+    <div id="documentAlert" class="alert"></div>
+
+    <!-- DOCUMENT TABLE -->
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Type</th>
+            <th>Access</th>
+            <th>File Name</th>
+            <th>File Size</th>
+            <th>Uploaded Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody id="documentTable">
+          <!-- Dynamic document rows -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

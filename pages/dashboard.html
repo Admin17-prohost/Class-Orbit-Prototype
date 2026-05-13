@@ -1,0 +1,234 @@
+<section id="dashboard" class="section active">
+  <!-- DASHBOARD STATS -->
+  <div id="dashboardStats" class="grid">
+    <div class="card stat admin-stat">
+      <div class="icon">🧑‍💼</div>
+      <h3 id="hodCount">0</h3>
+      <p>Total HODs</p>
+    </div>
+
+    <div class="card stat hod-stat admin-stat">
+      <div class="icon">👨‍🏫</div>
+      <h3 id="staffCount">0</h3>
+      <p>Total Staff</p>
+    </div>
+
+    <div class="card stat hod-stat admin-stat">
+      <div class="icon">📚</div>
+      <h3 id="subjectCount">0</h3>
+      <p>Subject Allocations</p>
+    </div>
+
+    <div class="card stat staff-stat hod-stat admin-stat">
+      <div class="icon">🗓️</div>
+      <h3 id="slotCount">0</h3>
+      <p>Generated Slots</p>
+    </div>
+
+    <div class="card stat admin-stat hod-stat">
+      <div class="icon">⚠️</div>
+      <h3 id="conflictCount">0</h3>
+      <p>Conflicts Prevented</p>
+    </div>
+  </div>
+
+  <!-- OFFICIAL / STUDENT MENU CARDS -->
+  <div id="dashboardMenuCards" class="dashboard-menu-cards hidden">
+    <div
+      id="staffFinderMenuCard"
+      class="menu-card"
+      onclick="openDashboardTool('staff')"
+    >
+      <div class="menu-icon green">🔎</div>
+      <h3>
+        Staff Finder
+        <span class="menu-arrow">→</span>
+      </h3>
+    </div>
+
+    <div
+      id="classCheckerMenuCard"
+      class="menu-card"
+      onclick="openDashboardTool('class')"
+    >
+      <div class="menu-icon blue">🏫</div>
+      <h3>
+        Class Room Checker
+        <span class="menu-arrow">→</span>
+      </h3>
+    </div>
+    <div
+      id="documentViewMenuCard"
+      class="menu-card"
+      onclick="showSection('documents')"
+    >
+      <div class="menu-icon purple">📁</div>
+      <h3>Document View <span class="menu-arrow">→</span></h3>
+    </div>
+  </div>
+
+  <!-- TOOL FORMS -->
+  <div class="view-tool-grid">
+    <!-- STAFF FINDER -->
+    <div id="staffSearchCard" class="card">
+      <div class="section-title">
+        <h3>
+          <span
+            ><button class="back-menu-btn" onclick="backToDashboardMenu()">
+              ←
+            </button></span
+          >
+          Staff Finder & Free Hour Check
+        </h3>
+      </div>
+
+      <div class="form-grid" style="grid-template-columns: 1.5fr 1fr 1fr">
+        <div>
+          <label>Select Staff</label>
+          <select id="staffFinderSelect">
+            <option value="">Select staff</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Day</label>
+          <select id="staffFinderDay">
+            <option>Monday</option>
+            <option>Tuesday</option>
+            <option>Wednesday</option>
+            <option>Thursday</option>
+            <option>Friday</option>
+            <option>Saturday</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Period</label>
+          <select id="staffFinderPeriod">
+            <option value="1">Period 1</option>
+            <option value="2">Period 2</option>
+            <option value="3">Period 3</option>
+            <option value="4">Period 4</option>
+            <option value="5">Period 5</option>
+            <option value="6">Period 6</option>
+            <option value="7">Period 7</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" onclick="viewStaffFullDay()">
+        View Full Day
+      </button>
+
+      <button
+        class="btn btn-soft"
+        style="width: 220px"
+        onclick="checkStaffStatus()"
+      >
+        Check Status
+      </button>
+
+      <div id="staffFinderResult" class="search-result">
+        <h4>Staff result</h4>
+        <p class="mini-note">
+          Select staff, day and period to check free/busy status.
+        </p>
+      </div>
+    </div>
+
+    <!-- CLASS HOUR CHECKER -->
+    <div id="classHourCard" class="card">
+      <div class="section-title">
+        <h3>
+          <span
+            ><button class="back-menu-btn" onclick="backToDashboardMenu()">
+              ←
+            </button></span
+          >
+          Class Hour Checking
+        </h3>
+      </div>
+
+      <div class="form-grid" style="grid-template-columns: 1fr 1fr 1fr">
+        <div>
+          <label>Class</label>
+          <select id="classHourClass">
+            <option>I BSc CS</option>
+            <option>II BSc CS</option>
+            <option>III BSc CS</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Day</label>
+          <select id="classHourDay">
+            <option>Monday</option>
+            <option>Tuesday</option>
+            <option>Wednesday</option>
+            <option>Thursday</option>
+            <option>Friday</option>
+            <option>Saturday</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Period</label>
+          <select id="classHourPeriod">
+            <option value="1">Period 1</option>
+            <option value="2">Period 2</option>
+            <option value="3">Period 3</option>
+            <option value="4">Period 4</option>
+            <option value="5">Period 5</option>
+            <option value="6">Period 6</option>
+            <option value="7">Period 7</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" onclick="showClassFullDay()">
+        View Class Full Day
+      </button>
+
+      <button
+        class="btn btn-soft"
+        style="width: 220px"
+        onclick="checkClassHour()"
+      >
+        Check Status
+      </button>
+
+      <div id="classHourResult" class="class-hour-result">
+        <h4>Class hour result</h4>
+        <p class="mini-note">
+          Select class, day, period to check current subject, staff and room.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- INFO CARDS -->
+  <div id="infoCards" class="two-col">
+    <div class="card">
+      <div class="section-title">
+        <h3>Automation Rules</h3>
+      </div>
+
+      <p class="mini-note">
+        Practical subjects are placed first as continuous blocks. Theory
+        subjects are spread across different days. The same staff cannot be
+        assigned to two classes in the same day and period.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="section-title">
+        <h3>Next MERN Conversion</h3>
+      </div>
+
+      <p class="mini-note">
+        This prototype can later become React + MUI frontend, Node + Express
+        API, PostgreSQL tables, JWT authentication, and PDF export module.
+      </p>
+    </div>
+  </div>
+</section>

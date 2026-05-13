@@ -1,0 +1,66 @@
+<section id="hodManagement" class="section">
+  <div class="card">
+    <div class="section-title">
+      <div>
+        <h3>HOD Management</h3>
+        <p class="mini-note">
+          Admin can add and manage department HOD accounts.
+        </p>
+      </div>
+    </div>
+
+    <!-- HOD FORM -->
+    <div class="form-grid">
+      <div>
+        <label>HOD Name</label>
+        <input id="hodName" placeholder="Ex: Dr. Suresh" />
+      </div>
+
+      <div>
+        <label>Email</label>
+        <input id="hodEmail" placeholder="hod.cs@classorbit.com" />
+      </div>
+
+      <div>
+        <label>Department</label>
+        <select id="hodDept">
+          <option>Computer Science</option>
+          <option>Mathematics</option>
+          <option>English</option>
+          <option>Commerce</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Status</label>
+        <select id="hodStatus">
+          <option>Active</option>
+          <option>Inactive</option>
+        </select>
+      </div>
+
+      <div style="display: flex; align-items: end">
+        <button class="btn btn-primary" onclick="addHOD()">Add HOD</button>
+      </div>
+    </div>
+
+    <!-- HOD TABLE -->
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Department</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody id="hodTable">
+          <!-- Dynamic HOD rows -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

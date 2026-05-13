@@ -1,0 +1,72 @@
+
+/* timetable.css */
+
+.timetable-wrap,
+.table-scroll {
+  overflow-x: auto;
+}
+
+.timetable {
+  min-width: 720px;
+}
+
+.timetable th,
+.timetable td {
+  padding: 8px;
+  font-size: 12px;
+}
+
+.compact-timetable-card {
+  padding: 16px;
+}
+
+.compact-timetable-card .section-title {
+  margin-bottom: 10px;
+}
+
+.slot {
+  min-height: 58px;
+  border-radius: 12px;
+  padding: 7px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.slot strong {
+  display: block;
+  margin-bottom: 3px;
+  color: #172033;
+  font-size: 12px;
+}
+
+.slot span {
+  display: block;
+  color: #64748b;
+  font-size: 10px;
+  margin-top: 1px;
+}
+
+.timetable .badge {
+  padding: 4px 7px;
+  font-size: 10px;
+}
+
+.empty-slot {
+  color: #94a3b8;
+  font-style: italic;
+}
+
+.free {
+  color: #94a3b8;
+}
+
+@media print {
+  body {
+    padding: 12px;
+  }
+
+  @page {
+    size: landscape;
+    margin: 14mm;
+  }
+}

@@ -1,0 +1,108 @@
+<div id="loginPage" class="login-page">
+  <!-- LEFT HERO SECTION -->
+  <div class="login-hero">
+    <div class="brand">
+      <div class="logo">CO</div>
+      <div>
+        <h1 style="font-size: 20px; margin: 0; line-height: 1.1">
+          Class Orbit
+        </h1>
+        <small style="color: #64748b"> Admin Timetable Control </small>
+      </div>
+    </div>
+
+    <h1>Smart timetable control for colleges.</h1>
+
+    <p>
+      Auto role login, conflict-free timetable generation, staff free-hour
+      search, and class hour checking — all inside one clean college control
+      panel.
+    </p>
+
+    <div class="login-feature-row">
+      <span class="login-feature-pill">⚡ Auto Role Login</span>
+      <span class="login-feature-pill">🗓️ Timetable Generator</span>
+      <span class="login-feature-pill">🔎 Staff & Class Check</span>
+    </div>
+  </div>
+
+  <!-- RIGHT LOGIN CARD -->
+  <div class="login-card-wrap">
+    <div class="login-card">
+      <h2>Welcome back</h2>
+
+      <p class="mini-note">Login using your institutional role credentials.</p>
+
+      <!-- EMAIL -->
+      <label>Email</label>
+      <input
+        id="loginEmail"
+        type="email"
+        placeholder="admin@classorbit.com"
+        value="admin@classorbit.com"
+        oninput="updateRolePreview()"
+      />
+
+      <div style="height: 14px"></div>
+
+      <!-- PASSWORD -->
+      <label>Password</label>
+      <input
+        id="loginPassword"
+        type="password"
+        placeholder="Enter password"
+        value="admin123"
+        onkeydown="handleLoginEnter(event)"
+      />
+
+      <!-- ERROR -->
+      <div id="loginError" class="alert error"></div>
+
+      <!-- LOGIN BUTTON -->
+      <div class="login-actions">
+        <button
+          class="btn btn-primary"
+          style="width: 100%; padding: 14px 16px"
+          onclick="loginUser()"
+        >
+          Login to Class Orbit
+        </button>
+
+        <!-- DEMO USERS -->
+        <div class="quick-login-grid">
+          <button class="btn btn-soft" onclick="fillDemoLogin('admin')">
+            Admin Demo
+          </button>
+
+          <button class="btn btn-soft" onclick="fillDemoLogin('hod')">
+            HOD Demo
+          </button>
+
+          <button class="btn btn-soft" onclick="fillDemoLogin('staff')">
+            Staff Demo
+          </button>
+
+          <button class="btn btn-soft" onclick="fillDemoLogin('official')">
+            Official Demo
+          </button>
+
+          <button class="btn btn-soft" onclick="fillDemoLogin('student')">
+            Student Demo
+          </button>
+        </div>
+      </div>
+
+      <!-- ROLE PREVIEW -->
+      <div id="rolePreview" class="role-preview">
+        Detected Role: Admin
+        <small>Manage access</small>
+      </div>
+
+      <!-- DEMO LOGIN INFO -->
+      <div class="demo-box">
+        <strong>Prototype Access:</strong><br />
+        Admin / HOD / Staff / Official / Student role simulation available.
+      </div>
+    </div>
+  </div>
+</div>
